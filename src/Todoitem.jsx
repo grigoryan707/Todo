@@ -1,0 +1,20 @@
+function TodoItem({todo,onChange,onThlit}){
+    return(
+        <div>
+        <label>
+            <input type="checkbox" checked={todo.isCompleted} onChange={(e)=>{
+                e.target.checked
+                onChange({
+                    ...todo,
+                    isCompleted:e.target.checked
+                });
+            }} />
+            {todo.text}
+            <button onClick={()=>{
+                onThlit(todo)
+            }}>X</button>
+        </label>
+        </div>
+    )
+}
+export default TodoItem
